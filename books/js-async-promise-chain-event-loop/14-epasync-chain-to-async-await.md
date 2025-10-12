@@ -753,11 +753,12 @@ getData()
 
 ```js:async/await
 (async () => {
-  const a = await getData(a);
-  const b = await getMoreData(b);
-  const c = await getMoreData(c);
-  const d = await getMoreData(d);
-  const e = console.log(e);
+  const a = await getData();
+  const b = await getMoreData(a);
+  const c = await getMoreData(b);
+  const d = await getMoreData(c);
+  const e = await getMoreData(d);
+  console.log(e);
 })();
 ```
 
