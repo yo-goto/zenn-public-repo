@@ -10,9 +10,7 @@ aliases: Promise本『V8 エンジンによる async/await の内部変換』
 
 ## このチャプターについて
 
-このチャプターでは、V8 エンジンによる async/await の内部変換コードから async/await の舞台裏を探索し、その挙動について理解するための解説を行います。
-
-仕様を直接見るよりも、V8 エンジンでどうなっているかを見た方が分かりやすいので V8 からアプローチします。前のチャプターで見たとおり、async/await では若干謎の挙動が存在しています。V8 エンジンの内部変換コードを見ることでその謎は解決できます。
+このチャプターでは、V8 エンジンによる async/await の内部変換コードから async/await の舞台裏を探索し、その挙動について理解するための解説を行います。仕様を直接見るよりも、V8 エンジンでどうなっているかを見た方が分かりやすいので V8 からアプローチします。前のチャプターで見たとおり、async/await では若干謎の挙動が存在しています。V8 エンジンの内部変換コードを見ることでその謎は解決できます。
 
 :::message
 このチャプターは『[V8エンジンによる内部変換コードでasync/awaitの挙動を理解する](https://zenn.dev/estra/articles/asyncawait-v8-converting)』の記事と同じ内容にとなるので、すでに読まれた方はスキップしてもらって構いません。
@@ -22,9 +20,9 @@ aliases: Promise本『V8 エンジンによる async/await の内部変換』
 
 ## V8 エンジンによる内部変換コード
 
-それでは、V8 開発チームの Maya Lekova 氏と Benedikt Meurer 氏によるプレゼン動画『Holding on to your Performance Promises』と、それに基づく V8 エンジン公式サイトのブログ記事『Faster async functions and promises』を元にして async/await の V8 エンジンでの内部変換コードを見ていきます。
+V8 開発チームの Maya Lekova 氏と Benedikt Meurer 氏によるプレゼン動画『Holding on to your Performance Promises』と、それに基づく V8 エンジン公式サイトのブログ記事『Faster async functions and promises』を元にして async/await の V8 エンジンでの内部変換コードを見ていきます。
 
-ブログ記事だけだと分かりづらい部分があると感じたので、動画も一緒に視聴することをおすすめします。平易な英語なので比較的聞きやすいと思います。
+ブログ記事のみだと分かりづらい部分があるので動画も一緒に視聴することをおすすめします。
 
 https://v8.dev/blog/fast-async#await-under-the-hood
 
@@ -35,12 +33,12 @@ https://youtu.be/DFP5DKDQfOc
 
 https://github.com/tc39/ecma262/pull/1250
 
-このチャプターではそれらを全部すっ飛ばして結論としての変換コードから見ていきますので、注意してください。細かい部分については元々の動画とブログを参考にしてください。
+このチャプターではそれらを飛ばして結論の変換コードから見ていきますので注意してください。細かい部分については元々の動画とブログを参考にしてください。
 :::
 
 ### 内部変換後のコード
 
-では結論として、V8 エンジンでは次のような async/await を内部的に変換しています。
+V8 エンジンでは次のような async/await を内部的に変換しています。
 
 ```js:シンプルな async 関数
 async function foo(v) {
@@ -574,7 +572,7 @@ resumable function fooZ() {
   // <- await 式
   promise = promiseResolve(Promise.resolve(42)); // プロミスなのでそのまま返す
   // promise が Settled になったら処理再開を告げるマイクロタスクを発行
-  // 最初から fulfillled(Settled) となるので直ちにマイクロタスクを発行
+  // 最初から fulfilled(Settled) となるので直ちにマイクロタスクを発行
   performPromiseThen(
     promise,
     res => resume(«fooZ», res),
@@ -1600,16 +1598,14 @@ V8 のブログ記事を見て node の version 8 から version 10 に更新す
 この async/await の仕様最適化によって起こる Promise chain との発生するマイクロタスク数の違いについては『[Promise chain と async/await の仕様比較](n-epasync-promise-spec-compare)』のチャプターで解説しています。
 :::
 
-## async/await のまとめ
+## まとめ
 
-V8 の舞台裏を見ることで async/await の挙動が理解できたと思います。
-
-もちろん async/await を理解できるようになるには、今までの知識として Promise とイベントループ、マイクロタスクの概念が必要不可欠です。ここまで学習してきたことによって async/await が理解できるようになったことを忘れないでください。
+V8 の舞台裏を見ることで async/await の挙動が理解できたと思います。もちろん async/await を理解できるようになるには、今までの知識として Promise とイベントループ、マイクロタスクの概念が必要不可欠です。
 
 await 式によって async 関数内の実行フローが分割され制御が行ったり来たりしますが、それは Promise chain での連鎖的なマイクロタスク発行による逐次実行と同じです。async 関数では処理再開を告げるマイクロタスクとして `PromiseReactionJob` がコールスタックに積まれ、async 関数の関数実行コンテキストが再びプッシュされてコールスタックのトップになることで実行再開となります。
 
-非同期処理の本質的なメカニズムは **イベントループにおけるタスクとマイクロタスクの処理** です。
+非同期処理の本質的なメカニズムは**イベントループにおけるタスクとマイクロタスクの処理**です。
 
-Promise chain も async/await も本質的には **イベントループにおけるマイクロタスクの連鎖的な処理** です。言うなれば **マイクロタスク連鎖 (Microtask chain)** です。
+Promise chain も async/await も本質的には**イベントループにおけるマイクロタスクの連鎖的な処理**です。言うなれば**マイクロタスク連鎖 (Microtask chain)**です。
 
-V8 エンジンでは async/await の内部変換が行われており、これによって **最適化されたマイクロタスクの連鎖的処理** を実現しています (仕様自体の最適化のおかげで他のエンジンでも同様)。
+V8 エンジンでは async/await の内部変換が行われており、これによって**最適化されたマイクロタスクの連鎖的処理**を実現しています (仕様自体の最適化のおかげで他のエンジンでも同様)。
