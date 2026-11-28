@@ -1,0 +1,26 @@
+{
+  "name": "zenn-repo",
+  "private": true,
+  "packageManager": "pnpm@12.24.0",
+  "scripts": {
+    "zenn": "zenn",
+    "zenn:preview": "zenn preview",
+    "zenn:create:article": "zenn new:article",
+    "zenn:create:book": "zenn new:book",
+    "lint": "textlint",
+    "lint:fix": "textlint --fix",
+    "lint:dry": "textlint --fix --dry-run",
+    "markdownlint": "markdownlint-cli2",
+    "markdownlint:fix": "markdownlint-cli2 --fix '**/*.md'"
+  },
+  "devDependencies": {
+    "@proofdict/textlint-rule-proofdict": "^3.1.2",
+    "markdownlint-cli2": "^0.24.2",
+    "textlint": "^16.1.3",
+    "textlint-filter-rule-comments": "^1.3.0",
+    "textlint-rule-preset-ja-spacing": "^3.1.0",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0",
+    "textlint-rule-preset-jtf-style": "^3.1.0",
+    "zenn-cli": "^0.5.17"
+  }
+}
