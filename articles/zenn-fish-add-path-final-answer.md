@@ -813,7 +813,7 @@ set -U fish_user_paths $HOME/.deno/bin $fish_user_paths
 先述した引用では「パスがどんどん長くなる」と言及されていますが、完全にこのパターンのことです。
 
 > Or you can modify $fish_user_paths yourself, but you should be careful not to append to it unconditionally in config.fish, or it will grow longer and longer.
->`$fish_user_paths`を自身で修正することも可能ですが、`config.fish`では無条件で追加しないように注意する必要があります。そうしないと、`$fish_user_paths` はどんどん長くなっていきます。
+>`$fish_user_paths` を自身で修正することも可能ですが、`config.fish` では無条件で追加しないように注意する必要があります。そうしないと、`$fish_user_paths` はどんどん長くなっていきます。
 > [fish documents: $PATH](https://fishshell.com/docs/current/tutorial.html#path) より引用
 
 もし `config.fish` で `set -U fish_user_paths` をやるなら `PATH` のときに説明したようにすべての要素を書くようにします。
@@ -923,7 +923,7 @@ https://github.com/fish-shell/fish-shell/issues/5456
 >We ship functions called export and setenv for compatibility. These are simple shims that can be used to help you ease in to fish. If you wish to write idiomatic fish code, use set -x. (There's also a bit of overhead associated with these functions, but it should be minimal)
 
 `type` で関数定義が見られるので興味有る方は確認してみてください。
-↓ Github にあるソースコード。
+↓ GitHub にあるソースコード。
 https://github.com/fish-shell/fish-shell/blob/master/share/functions/export.fish
 https://github.com/fish-shell/fish-shell/blob/master/share/functions/setenv.fish
 
@@ -1105,7 +1105,7 @@ https://github.com/fish-shell/fish-shell/pull/8455
 
 # 結論
 
-以下、２つのパターンではやることがが少しずつ異なるので違いを意識する必要があります。
+以下、２つのパターンではやることが少しずつ異なるので違いを意識する必要があります。
 
 - `config.fish` でパスを通す場合
 - コマンドラインからパスを通す場合

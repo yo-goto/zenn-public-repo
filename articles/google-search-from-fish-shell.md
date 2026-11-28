@@ -465,7 +465,7 @@ set -l searchURL (string join "&" (string join "" $baseURL $encoding) $_flag_eng
 
 ## 追記
 
-gist から更に改造したコードを Github のリポジトリでプロジェクトとして公開しました。[fisher](https://github.com/jorgebucaran/fisher) を使ってインストールできますので、使ってみてください。
+gist から更に改造したコードを GitHub のリポジトリでプロジェクトとして公開しました。[fisher](https://github.com/jorgebucaran/fisher) を使ってインストールできますので、使ってみてください。
 
 https://github.com/yo-goto/ggl.fish
 

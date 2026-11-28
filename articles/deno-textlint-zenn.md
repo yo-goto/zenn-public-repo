@@ -71,7 +71,7 @@ deno = "1.35.1"
 
 ## 依存パッケージの定義
 
-実際に利用する依存モジュールの管理を行うファイルを作成します。Deno では基本的に `package.json` を使わず、慣習的に `deps.ts` ファイルにリモート依存として URL を配置しておきます。※ Node との互換性のために [`package.json` も利用可能](https://deno.land/manual@v1.35.3/node/package_json)です。
+実際に利用する依存モジュールの管理を行うファイルを作成します。Deno では基本的に `package.json` を使わず、慣習的に `deps.ts` ファイルにリモート依存として URL を配置しておきます。※ Node との互換性のために [`package.json` も利用可能](https://deno.land/manual@v1.35.3/node/package_json) です。
 
 使い方は、以下のように npm specifier を使って副作用 import を記載しておきます。[import_map](https://deno.land/manual@v1.35.3/basics/import_maps) を使ってもよいですが import_map では直接 cache することができず `dep.ts` ファイルを介して利用することになるので、最初から `deps.ts` を使って依存を import するようにした方がはやいです。
 

@@ -495,7 +495,7 @@ https://criceta.com/category-theory-with-scala/01_Category.html
 変性 (variance) の概念は圏論の関手([functor](https://en.wikipedia.org/wiki/Functor))から来ています。関手とはある圏から別の圏の写像(mapping)であり、その関手によって射(関係性)の方向が保存されるか逆転されるかというのを表します。関係性の方向が保存されるのが共変で、逆転するのが反変です。
 :::
 
-長くなるのであまり詳細には解説しませんが(詳細について[公式ドキュメント](https://www.typescriptlang.org/docs/handbook/type-compatibility.html#function-parameter-bivariance)を参照してください)、関数型 `S1 -> S2` と `T1 -> T2` があったときに入力の値の型について `T1 <: S1` (T1 が S1 の部分型) であり、かつ出力の値の型について `S2 <: T2` (S2 が T2 の部分型) になっているとき関数型 `T1 -> T2` が期待される場所で `S1 -> S2` で安全に置換できるといい、このとき `S1 -> S2` は `T1 -> T2` の Subtype である、ということになります。
+長くなるのであまり詳細には解説しませんが(詳細について [公式ドキュメント](https://www.typescriptlang.org/docs/handbook/type-compatibility.html#function-parameter-bivariance) を参照してください)、関数型 `S1 -> S2` と `T1 -> T2` があったときに入力の値の型について `T1 <: S1` (T1 が S1 の部分型) であり、かつ出力の値の型について `S2 <: T2` (S2 が T2 の部分型) になっているとき関数型 `T1 -> T2` が期待される場所で `S1 -> S2` で安全に置換できるといい、このとき `S1 -> S2` は `T1 -> T2` の Subtype である、ということになります。
 
 ![関数型の入力と出力の包含関係](/images/typescript-widen-narrow/img_functionType_subtypingRelation-set.jpg)
 
@@ -563,7 +563,7 @@ Scala ではプリミティブ型が存在せず、あらゆる型が Top type �
 ![ScalaのType hierarchy](/images/typescript-widen-narrow/img_scala-type-hierarchy.jpg)*Scala の Type hierarchy (公式ドキュメントより)*
 
 :::message
-このような構造は階層というよりも[束(Lattice)](https://en.wikipedia.org/wiki/Lattice_(order))と呼ばれる半順序集合が適切です。実際、Scala の型の構造は Type hierarchy だけでなく、**Type lattice** と呼ばれることもあります。より正確には **Subtype lattice** という表現がされることもあります。
+このような構造は階層というよりも [束(Lattice)](https://en.wikipedia.org/wiki/Lattice_(order)) と呼ばれる半順序集合が適切です。実際、Scala の型の構造は Type hierarchy だけでなく、**Type lattice** と呼ばれることもあります。より正確には **Subtype lattice** という表現がされることもあります。
 :::
 
 C# や Scala といった言語でのこのような型のシステムを [Unified type system](https://en.wikipedia.org/wiki/Type_system#Unified_type_system) と呼ぶそうですが、Java や JavaScript (TypeScript) ではプリミティブ型が存在しているため完全に同じように考えることができません。
@@ -618,7 +618,7 @@ graph LR
 S -->|is-a-subtype-of| T
 ```
 
-部分型関係というのは数学で言うところの[二項関係](https://ja.wikipedia.org/wiki/%E4%BA%8C%E9%A0%85%E9%96%A2%E4%BF%82)(binary relation) の一種ですが、部分型関係は反射性 (reflexive) と推移性 (transitive) を満たすが、反対称律 (antisymmetic) を満たさないような関係です。
+部分型関係というのは数学で言うところの [二項関係](https://ja.wikipedia.org/wiki/%E4%BA%8C%E9%A0%85%E9%96%A2%E4%BF%82)(binary relation) の一種ですが、部分型関係は反射性 (reflexive) と推移性 (transitive) を満たすが、反対称律 (antisymmetic) を満たさないような関係です。
 
 これらの条件は集合論での順序集合 (要素同士に順序関係がある集合) を考える上で必要で、二項関係 ($\prec$) についての以下のような規則です。
 
@@ -700,7 +700,7 @@ graph LR
   O --> ReadonlyArray --> Array & RT[readonly Tuple] --> Tuple --> N
 ```
 
-左が Supertype で、右が Subtype の方向となります。一番左に位置している `unknown` 型がすべての型の Supertype であり Top type です。逆に一番右に位置している `never` 型がすべての型の Subtype であり Bottom type です。なお部分型関係をより正確に書こうとするとツリー的な階層図ではなくなるので至る所の関係を省略して図示しています。つまり[ハッセ図](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%83%E3%82%BB%E5%9B%B3)に近いです。例えば Bottom type である `never` 型については、すべての型から `never` 型に矢印が必要となり図が汚くなるので省略しています。
+左が Supertype で、右が Subtype の方向となります。一番左に位置している `unknown` 型がすべての型の Supertype であり Top type です。逆に一番右に位置している `never` 型がすべての型の Subtype であり Bottom type です。なお部分型関係をより正確に書こうとするとツリー的な階層図ではなくなるので至る所の関係を省略して図示しています。つまり [ハッセ図](https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%83%E3%82%BB%E5%9B%B3) に近いです。例えば Bottom type である `never` 型については、すべての型から `never` 型に矢印が必要となり図が汚くなるので省略しています。
 
 そして Subtype の型の変数は Supertype の型の変数へ代入可能です。
 
@@ -1024,10 +1024,10 @@ const nev: never = numAsAny; // [Error]
 `any` 型は型理論の文脈では一般的に **Dynamic type** と呼ばれ `?` で表現されます。Dynamic type は漸進的型付け(Gradual type system)というシステムで出てくる型で、静的型付けの世界と動的型付けの世界の境界となる型です。Gradual type のシステムは Subtyping とは関係がない独立したものですが、Subtyping の階層に加えることで両立した型システムを作成可能です。
 
 :::message
-TypeScript で採用されている漸進的型付けのシステムの源流となった Siek と Taha の論文で発表された Gradual typing における Dynamic type であると[厳密には言えない部分](https://qiita.com/uhyo/items/df276348b966f0e9fe1c)がいくつかありますが、上の開発者の動画では Gradual typing であると言っているので Gradual として扱います。公式ドキュメントでも Gradual typing であると書かれていますが、元々の Dynamic type とはいくらか異なることが暗示されています。
+TypeScript で採用されている漸進的型付けのシステムの源流となった Siek と Taha の論文で発表された Gradual typing における Dynamic type であると [厳密には言えない部分](https://qiita.com/uhyo/items/df276348b966f0e9fe1c) がいくつかありますが、上の開発者の動画では Gradual typing であると言っているので Gradual として扱います。公式ドキュメントでも Gradual typing であると書かれていますが、元々の Dynamic type とはいくらか異なることが暗示されています。
 
 > TypeScript uses the type any whenever it can’t tell what the type of an expression should be. Compared to Dynamic, calling any a type is an overstatement. It just turns off the type checker wherever it appears.
-> ([公式ドキュメント](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html#gradual-typing)より)
+> ([公式ドキュメント](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html#gradual-typing) より)
 :::
 
 `any` 型を部分型関係の階層図に加えると以下のようになります。`object` 型の関係も修正しておきます。Assignability 互換性を表現するための図に近くなりましたが、`any` 型の変数はあらゆる型へ割当可能なため、正確に Assignability 互換性を表現しようと思うと `any` 型に対してすべての型から矢印が必要となります。

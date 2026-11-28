@@ -25,7 +25,7 @@ https://zenn.dev/estra/articles/obsidian-plugin-dev_1
 
 ## そもそも
 
-Obsidian のプラグイン開発において Github のリポジトリから clone したリポジトリで手動でビルドする必要があり、`npm i` で必要なパッケージが `node_modules` というディレクトリにインストールされるということは知っていたが、`node_modules` ディレクトリになぜこんなにも多くのパッケージがインストールされているのか疑問だった。`package.json` ファイルの dependencies の項目に記載されているパッケージが動作に必要で devDependencies は開発に必要なパッケージであるということはわかったが、その 2 つのセクションに書いていないパッケージが `node_modules` に入っており意味がわからないというのが調査の発端。
+Obsidian のプラグイン開発において GitHub のリポジトリから clone したリポジトリで手動でビルドする必要があり、`npm i` で必要なパッケージが `node_modules` というディレクトリにインストールされるということは知っていたが、`node_modules` ディレクトリになぜこんなにも多くのパッケージがインストールされているのか疑問だった。`package.json` ファイルの dependencies の項目に記載されているパッケージが動作に必要で devDependencies は開発に必要なパッケージであるということはわかったが、その 2 つのセクションに書いていないパッケージが `node_modules` に入っており意味がわからないというのが調査の発端。
 
 また npm もかなり漠然と使ってたため、良い機会なので概念や目的も色々と調べてみた。
 
@@ -46,7 +46,7 @@ Obsidian のプラグイン開発において Github のリポジトリから cl
 `npm i` でインストールするといっても色々とパターンがあるのでそれぞれ試してみた。
 
 - パターン 1: 最初から package.json がある状態で `npm i`
-	- 自分で `npm init` せずに Github のリポジトリからクローンしたものなどは `package.json` が最初からある状態で `npm i` コマンドでインストールすると、dependencies に書かれているパッケージ以外のパッケージが node_modules にインストールされた。
+	- 自分で `npm init` せずに GitHub のリポジトリからクローンしたものなどは `package.json` が最初からある状態で `npm i` コマンドでインストールすると、dependencies に書かれているパッケージ以外のパッケージが node_modules にインストールされた。
 - パターン 2: 自分で package.json を用意してから `npm i`
 	- `npm init` でプロジェクトを初期化して `package.json` を用意、dependencies に 1 つだけパッケージを記載して `npm i` を行ってみたところ、まったく知らないパッケージが `node_modules` にインストールされた。
 - パターン 3: package.json を用意してから `npm i パッケージ名`
@@ -303,7 +303,7 @@ chalk の依存関係は比較的少ないのでかなりわかりやすい。
 
 # ロックファイル
 
-`package.json` ファイルに記載された dependencies や `npm install パッケージ名` でインストールしたパッケージの依存する他パッケージがインストールされるのはわかったが、`node_modules` に入っている全パッケージの情報はどうやって確認するのかという疑問が立ち上がる。例えば Github のプロジェクトで clone してから実際に `npm i` してみるまでインストールされるものがわからないということは無いはずだ。どんなサイズになるかもわからないし、セキュリティ的にもよろしくないのではないか。
+`package.json` ファイルに記載された dependencies や `npm install パッケージ名` でインストールしたパッケージの依存する他パッケージがインストールされるのはわかったが、`node_modules` に入っている全パッケージの情報はどうやって確認するのかという疑問が立ち上がる。例えば GitHub のプロジェクトで clone してから実際に `npm i` してみるまでインストールされるものがわからないということは無いはずだ。どんなサイズになるかもわからないし、セキュリティ的にもよろしくないのではないか。
 
 もちろんその方法は存在しており、すべてのインストールされるべきパッケージを記載しており、依存関係をすべて把握しているのが `package-lock.json` ファイルということになる。
 
@@ -335,7 +335,7 @@ https://docs.npmjs.com/cli/v7/configuring-npm/package-lock-json
 それはセマンティックバージョニング ([Semantice Versioning](https://semver.org/lang/ja/): semver) と呼ばれるバージョン管理番号の指定方法と関連がある。
 
 :::message
-セマンティックバージョニング (Semantic Versinoing) とは、最もポピュラーなプロジェクトの固有バージョン方法であり、この方法を使うことでソフトウェアの変更追跡を容易ににしバージョンをクリーンでシンプルに保つことができる。
+セマンティックバージョニング (Semantic Versinoing) とは、最もポピュラーなプロジェクトの固有バージョン方法であり、この方法を使うことでソフトウェアの変更追跡を容易にしバージョンをクリーンでシンプルに保つことができる。
 参考: [Semantic Versioning | Developer Experience Knowledge Base](https://developerexperience.io/practices/semantic-versioning)
 :::
 

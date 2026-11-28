@@ -250,7 +250,7 @@ brew.fish@  exa.fish@   gh.fish@  starship.fish@
 /opt/homebrew/Cellar/starship/1.3.0/share/fish/vendor_completions.d/starship.fish
 ```
 
-fish shell の completion については、[`$fish_complete_path` という特殊なリスト変数](https://fishshell.com/docs/current/completions.html?highlight=complete_path#where-to-put-completions)内に登録されているディレクトリの中を fish が自動的に検索・ロードしています。変数を実際に見てみると、`/opt/homebrew/share/fish/vendor_completions.d/` が登録されていることがわかります。  
+fish shell の completion については、[`$fish_complete_path` という特殊なリスト変数](https://fishshell.com/docs/current/completions.html?highlight=complete_path#where-to-put-completions) 内に登録されているディレクトリの中を fish が自動的に検索・ロードしています。変数を実際に見てみると、`/opt/homebrew/share/fish/vendor_completions.d/` が登録されていることがわかります。  
 
 ```shell
 ❯ printf '%s\n' $fish_complete_path

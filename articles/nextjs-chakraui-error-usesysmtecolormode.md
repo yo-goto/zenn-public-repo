@@ -23,7 +23,7 @@ TypeError: Cannot read properties of undefined (reading 'useSystemColorMode')
 ```
 
 # 解決策
-冒頭で紹介した Next.js で Chakra UI を使用するための [公式ドキュメント](https://chakra-ui.com/guides/getting-started/nextjs-guide)では以下の項目が記載されていたが、"Provider Setup" の項目だけ行ってしまうと冒頭の TypeError が出力されてしまう。
+冒頭で紹介した Next.js で Chakra UI を使用するための [公式ドキュメント](https://chakra-ui.com/guides/getting-started/nextjs-guide) では以下の項目が記載されていたが、"Provider Setup" の項目だけ行ってしまうと冒頭の TypeError が出力されてしまう。
 
 - Provider Setup
 - **Customizing theme**
@@ -48,7 +48,7 @@ yarn create next-app --example with-chakra-ui with-chakra-ui-app
 ## 準備(プロジェクトの作成)
 プロジェクトの作成は以下の通り。
 
-[Create Next App](https://nextjs.org/docs/api-reference/create-next-app) を npx で使用してプロジェクトに Next.js のテンプレートを展開する。テスト用として最小限にしたいので [Next.js のチュートリアル](https://nextjs.org/learn/basics/create-nextjs-app/setup)で使用する example のテンプレートプロジェクトを使用する。
+[Create Next App](https://nextjs.org/docs/api-reference/create-next-app) を npx で使用してプロジェクトに Next.js のテンプレートを展開する。テスト用として最小限にしたいので [Next.js のチュートリアル](https://nextjs.org/learn/basics/create-nextjs-app/setup) で使用する example のテンプレートプロジェクトを使用する。
 
 ```sh
 npx create-next-app nextjs-blog --use-npm --example "https://github.com/vercel/next-learn/tree/master/basics/learn-starter"
@@ -77,7 +77,7 @@ npm i @chakra-ui/react @emotion/react@^11 @emotion/styled@^11 framer-motion@^6
 ディレクトリ構造については、`src/pages/` ではなく Next.js のチュートリアル通りのものとして、テンプレートプロジェクトとして展開された `pages/` を使用する。
 
 ## Provider setup
-[公式ドキュメント](https://chakra-ui.com/guides/getting-started/nextjs-guide)の "Provider Setup" の項目通りに、次のコードを `pages/_app.js` ファイルに追加。`ChakraProvider` で `Component` をラップして Chakra UI を使用できるように準備する。
+[公式ドキュメント](https://chakra-ui.com/guides/getting-started/nextjs-guide) の "Provider Setup" の項目通りに、次のコードを `pages/_app.js` ファイルに追加。`ChakraProvider` で `Component` をラップして Chakra UI を使用できるように準備する。
 
 ````js:pages/_app.js
 import { ChakraProvider } from '@chakra-ui/react'

@@ -337,7 +337,7 @@ Maggie 氏の図のようのインターネットのコンテンツレイヤー�
 
 Zenn 内部でもレイヤーがある
 
-- Scrap : 現在進行中の問題解決やアイデア等 (obsidian 内ではなく zenn の web ページで編集している)
+- Scrap : 現在進行中の問題解決やアイデア等 (Obsidian 内ではなく zenn の web ページで編集している)
 	- 編集可能なツイートのイメージ、かなり気軽に書くことができる (ショート・タームのフローかつストック)
 	- 他の人とのコラボレーションや会話が可能
 	- 最終的にはマークダウン出力をして Obsidian を介して Zenn 用のリポジトリから記事として再編成する
@@ -422,7 +422,7 @@ OHZ フローについてのまとめなので、ここでは深くは説明し�
 
 # やり方
 
-まずは Git を導入して、Github の自分のアカウントに Hugo と Zenn 用の空リポジトリを作成し、Obsidian の Vault 内部に専用ディレクトリを作成しそこにリポジトリを両方ともクローンする。
+まずは Git を導入して、GitHub の自分のアカウントに Hugo と Zenn 用の空リポジトリを作成し、Obsidian の Vault 内部に専用ディレクトリを作成しそこにリポジトリを両方ともクローンする。
 Hugo の導入方法は [公式ドキュメント](https://gohugo.io/documentation/) を参照。
 Zenn CLI の導入方法についても [公式ドキュメント](https://zenn.dev/zenn/articles/zenn-cli-guide) を参照。
 
@@ -456,9 +456,9 @@ SubVault/Zenn-repo/
 
 ちなみに [Obsidian Sync](https://obsidian.md/pricing) という有料の同期サービスが公式から出されているので、mobile 版登場まで git で管理する予定だ (Sync では公式のバージョン管理機能や特定フォルダやファイル拡張子の除外も可能)。
 
- ## obsidian-git で push 自動化
+ ## Obsidian-git で push 自動化
  
- git のセットアップが終わったら、obsidian-git のプラグインを利用すると自動的に設定した時間ごとに remote repository に `git push` してバックアップをとることができるようになる。
+ git のセットアップが終わったら、Obsidian-git のプラグインを利用すると自動的に設定した時間ごとに remote repository に `git push` してバックアップをとることができるようになる。
  
 https://github.com/denolehov/obsidian-git
  
@@ -468,7 +468,7 @@ https://github.com/denolehov/obsidian-git
 
 ![gitcommand](https://storage.googleapis.com/zenn-user-upload/w03uhcw603p8bmin1u7i39lqjq9e)
 
-obsidian における git のセットアップについては Bryan Jenks の記事が詳しい。
+Obsidian における git のセットアップについては Bryan Jenks の記事が詳しい。
 https://medium.com/analytics-vidhya/how-i-put-my-mind-under-version-control-24caea37b8a5
 
 ## 利用上の注意点
@@ -505,7 +505,7 @@ Hugo では相対パスによる画像表示が可能だが、ページバンド
 
 Hugo のディレクトリはこんな感じにする↑
 
-Zenn の場合には Github に画像を上げたり、Zenn の管理ページから画像をアップロードする必要がある。現在、Zenn では相対パスによる画像表示をサポートしてないのでそこは改善してほしい。
+Zenn の場合には GitHub に画像を上げたり、Zenn の管理ページから画像をアップロードする必要がある。現在、Zenn では相対パスによる画像表示をサポートしてないのでそこは改善してほしい。
 
 ## 課題 2: フレーバーの違い
 
@@ -547,7 +547,7 @@ vscode との受け渡し (データはそのままで markdown ファイルを�
 - [dendron](https://github.com/dendronhq/dendron)
 - [Foam](https://foambubble.github.io/foam/)
 
-これらのプラグインを入れると `[[wikilink]]` 形式のリンクを認識できるようになるので Obsidian の vault 内のデータを vscode で開いても同じように認識でき、vscode でもリンクを作成、またプレビューなどを行うことができるようになる。つまりデータに対して vscode と obsidian の能力を両方そのまま使うことができる。
+これらのプラグインを入れると `[[wikilink]]` 形式のリンクを認識できるようになるので Obsidian の vault 内のデータを vscode で開いても同じように認識でき、vscode でもリンクを作成、またプレビューなどを行うことができるようになる。つまりデータに対して vscode と Obsidian の能力を両方そのまま使うことができる。
 ちなみに現在は vscode-memo を利用している。
 
 ![vscode-memo popup](https://storage.googleapis.com/zenn-user-upload/s0iyvm4l1af59xb51agsu2gbxvup)

@@ -166,7 +166,7 @@ const strOrNum = Math.random() < 0.5 ? "text" : 42;
 const length = (typeof strOrNum === "string" && strOrNum.length) || strOrNum;
 ```
 
-プリミティブ値などではこのようにうまくいきますが、`typeof` 演算子では、オブジェクト型の判定はうまく機能しません。というのも JavaScript では、`typeof null` が `"object"` として判定されてしまうからです([過去の仕様の負債](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof#typeof_null)です)。
+プリミティブ値などではこのようにうまくいきますが、`typeof` 演算子では、オブジェクト型の判定はうまく機能しません。というのも JavaScript では、`typeof null` が `"object"` として判定されてしまうからです([過去の仕様の負債](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/typeof#typeof_null) です)。
 
 ```ts
 const objOrNull = Math.random() < 0.5 ? { a: 42 } : null;
@@ -290,7 +290,7 @@ if (Infinity) {/* 実行される */}
 if (-Infinity) {/* 実行される */}
 ```
 
-`if` の条件式で評価せずとも、`!!` という[二重否定の演算子](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Logical_NOT#%E4%BA%8C%E9%87%8D%E5%90%A6%E5%AE%9A_!!)(Double NOT)を付けることであらゆる値を強制的に真偽値へと変換できます。
+`if` の条件式で評価せずとも、`!!` という [二重否定の演算子](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Logical_NOT#%E4%BA%8C%E9%87%8D%E5%90%A6%E5%AE%9A_!!)(Double NOT)を付けることであらゆる値を強制的に真偽値へと変換できます。
 
 ```ts
 // 以下すべて false という真偽値リテラル型として型推論される

@@ -9,7 +9,7 @@ tags: " #type/zenn #obsidian #anki #PKM "
 ---
 
 # はじめに
-前回の[OHZフロー](https://zenn.dev/estra/articles/ohzflow-zenn-hugo-obsidian)についての記事から更に応用的運用を行うためのフローについての Book につながる内容です(現在作成中)。
+前回の [OHZフロー](https://zenn.dev/estra/articles/ohzflow-zenn-hugo-obsidian) についての記事から更に応用的運用を行うためのフローについての Book につながる内容です(現在作成中)。
 
 今回は Obsidian 内部の**ナレッジベースからAnkiへとフラッシュカード化する方法**とそのプラグインを紹介します。前回は OHZ フロー(Zenn & Hugo in Obsidian)だったので、今回も暫定的に**OTA(Obsidian To Anki)フロー**と呼んで名称の簡略化と概念化を行います。
 
@@ -21,10 +21,10 @@ Obsidian_to_Anki: v3.4.1
 
 また著者も研究途中の場所があるのでその部分には触れていません。今後この記事を更新する際に順次追加する予定です(OHZ フローで Obsidian 内部の保管庫から記事を publish しているので更新頻度は高いです)。
 
-「そもそも Obsidian て何よ？」っていう人は[前回の記事](https://zenn.dev/estra/articles/ohzflow-zenn-hugo-obsidian)を見てみてください。
+「そもそも Obsidian て何よ？」っていう人は [前回の記事](https://zenn.dev/estra/articles/ohzflow-zenn-hugo-obsidian) を見てみてください。
 
 ## 対象読者
-- [Obsidian](https://obsidian.md)と[Anki](https://apps.ankiweb.net/)に興味がある人
+- [Obsidian](https://obsidian.md) と [Anki](https://apps.ankiweb.net/) に興味がある人
 - SRS([Spaced Repetition System](https://docs.ankiweb.net/#/background))に興味がある人
 - ナレッジベースから効率的にフラッシュカードを作成したい人
 - 長期的に記憶したい事がある人
@@ -58,10 +58,10 @@ Anki 自体もそうですが、紹介するプラグイン自体がかなりク
 
 https://apps.ankiweb.net
 
-簡単にイメージしてもらうと[エビングハウスの忘却曲線](https://atsueigo.com/forgettingcurve/)を情報ごとに(例えば、英単語 5000 個それぞれの復習時間を)管理し、テスト(**Active Recall Testing**)によってその曲線を情報ごとに最適化していくようなシステムのこと。色々なアルゴリズムがあるが Anki は SM-2 アルゴリズムを採用している。ちなみに Anki は、1972 年ごろに提唱された概念「Spaced Repetition」をソフトウェアで実用化した SuperMemo にインスパイアされて開発されたユーザーフレンドリーなソフトウェアの名称である(名称は日本語の暗記から来ている)。
+簡単にイメージしてもらうと [エビングハウスの忘却曲線](https://atsueigo.com/forgettingcurve/) を情報ごとに(例えば、英単語 5000 個それぞれの復習時間を)管理し、テスト(**Active Recall Testing**)によってその曲線を情報ごとに最適化していくようなシステムのこと。色々なアルゴリズムがあるが Anki は SM-2 アルゴリズムを採用している。ちなみに Anki は、1972 年ごろに提唱された概念「Spaced Repetition」をソフトウェアで実用化した SuperMemo にインスパイアされて開発されたユーザーフレンドリーなソフトウェアの名称である(名称は日本語の暗記から来ている)。
 
 >SRSによって､情報の復習間隔をばらけさせることで3000枚ものフラッシュカードでもコントロール可能になる｡それぞれ**いつ復習すべきは､SRSが情報ごとに追跡して復習間隔を最適化してくれる**からだ｡人間はそれをいちいち考える必要性はない､むしろ大量の情報を分散的に追跡するのは人力では困難である｡使用しなければ忘れるという人間の記憶に対して､SRSというソフトウェアのシステムによって**情報をそれぞれ追跡管理することで､大量の情報に対して Active Recall Testing を可能とする方法**を実現した｡
-> \- 自分のブログ[まずAnkiより始めよ](https://www.ankiyorihajimeyo.com/anki/mazuankiyorihajimeyo/)より引用
+> \- 自分のブログ [まずAnkiより始めよ](https://www.ankiyorihajimeyo.com/anki/mazuankiyorihajimeyo/) より引用
 
 こまかいことは Hugo のブログに載せてるのでそちらを参照してほしい。
 
@@ -78,7 +78,7 @@ https://zettelkasten.de/introduction/
 
 ルーマンが考案した時代においてはキャビネットで大量のカード(ノート断片)を管理していたが、今やデジタルデバイスを一人一台もつようになり、様々な人々が Zettelkasten を実践するようになった。デバイス内部やインターネットなどのデジタル環境においてもハイパーリンクに始まり、双方向リンク、バックリンク、トランスクルージョン(埋め込み参照)技術などによってリンク自体も進化してきている。
 
-Obsidian や Roam Research、Scrapbox、Notion などの新しいメモツールやネット技術そのものの進歩により Zettelkasten のさらなる進化が起きている。その一端が[Evergreen Note](https://publish.obsidian.md/andymatuschak/Evergreen+notes)や[LYTフレームワーク](https://publish.obsidian.md/lyt-kit/MOCs+Overview)などである。
+Obsidian や Roam Research、Scrapbox、Notion などの新しいメモツールやネット技術そのものの進歩により Zettelkasten のさらなる進化が起きている。その一端が [Evergreen Note](https://publish.obsidian.md/andymatuschak/Evergreen+notes) や [LYTフレームワーク](https://publish.obsidian.md/lyt-kit/MOCs+Overview) などである。
 
 # 二つのプラグイン
 Obsidian 内部の保管庫から Anki 化(OTA フロー)するためのプラグインは現時点で二つある。
@@ -170,7 +170,7 @@ Anki と Obsidian がインストールされている状態を前提として�
 OTA(Obsidian_to_Anki)プラグインの Wiki があるので、必ず参照してほしい。
  git を利用できる場合には OTA プラグインの wiki を自分のローカル環境に clone する。
 
-[Home · Pseudonium/Obsidian_to_Anki Wiki](https://github.com/Pseudonium/Obsidian_to_Anki/wiki)にアクセスして
+[Home · Pseudonium/Obsidian_to_Anki Wiki](https://github.com/Pseudonium/Obsidian_to_Anki/wiki) にアクセスして
 `Clone this wiki locally` のボタンをクリックして URL をコピーする。
 
 ![zennimage](https://storage.googleapis.com/zenn-user-upload/y1vntt5b8rj5sdpxoquafcr0sdh6)
@@ -187,7 +187,7 @@ $ git clone https://github.com/Pseudonium/Obsidian_to_Anki.wiki.git
 
 wiki のリポジトリが入っている保管庫でこのプラグインのテストすると wiki 内での説明に利用している文法によって**エラーが起きる**ので別のテスト保管庫を作成して同時起動し、そちらでプラグインのテストを行う必要がある。
 
-clone しなくても web から見れるので git を利用しない場合には web の内容をそのまま参照してほしい。ちなみにこの記事を Wiki をクローンした保管庫にコピペするとそのまま Wiki 内の markdown ノートにリンクできるので活用してみてほしい(リンク切れなどあったらごめんなさい)。
+clone しなくても web から見られるので git を利用しない場合には web の内容をそのまま参照してほしい。ちなみにこの記事を Wiki をクローンした保管庫にコピペするとそのまま Wiki 内の markdown ノートにリンクできるので活用してみてほしい(リンク切れなどあったらごめんなさい)。
 
 ![zennimage](https://storage.googleapis.com/zenn-user-upload/8z2pmd1vrjvvkzh0ts59zrqs0ad5)
 
@@ -499,7 +499,7 @@ TARGET DECK: 数学デッキ
 ## フィールド凍結 FROZEN
 -->[[Frozen Fields]]
 
-[AnkiのFrozen Fields](https://ankiweb.net/shared/info/516643804)プラグインからインスパイアされた機能。
+[AnkiのFrozen Fields](https://ankiweb.net/shared/info/516643804) プラグインからインスパイアされた機能。
 
 対象となるファイルのどこかに次のようなコードを書く。指定したノートタイプのフィールドを凍結させる(つまり、そのノートタイプのすべての Anki カードのフィールドを同一の内容を書くようにする)。
 
@@ -634,7 +634,7 @@ Wiki の[[Regex]]ページに行くとカスタムシンタックスのテンプ
 	* 上のスタイルでどれだけスペースがあっても使えるので(正規表現)、かなり使えそう
 * [[Neuracache flashcard style]]
 	* `#flashcard` の前後で Front と Back が定義される。
-	* [Flashcards-obsidian](https://github.com/reuseman/flashcards-obsidian)の文法がこれに当たる。
+	* [Flashcards-obsidian](https://github.com/reuseman/flashcards-obsidian) の文法がこれに当たる。
 * [[Ruled style]]
 	* 水平線で区切った部分で Front と Back が定義される。
 * [[Markdown table style]]
@@ -644,7 +644,7 @@ Wiki の[[Regex]]ページに行くとカスタムシンタックスのテンプ
 	* 列は 2 つ以上でも一つとしてみなされる(二列を作っても一つの列として扱われる)。
 * [[Cloze Paragraph style]]
 	* Obsidian との相性が良いため個人的にこれが一番使えると思う。
-	* カーリーブラケット `{}` で cloze(Anki の場合だと二重のカーリーブラケットが必要。例: `{{c1::test}}` )を作成できる。
+	* カーリーブラケット `{}` で cloze(Anki の場合だと二重のカーリーブラケットが必要。例: `{{c1::test}}`)を作成できる。
 	* Anki の cloze 文法 `{{c1::これはAnki化される}}` もこの正規表現で cloze 化される。
 	* 代わりにハイライトを cloze 化することができる(別の正規表現パターンが必要)。
 
@@ -817,7 +817,7 @@ Anki のヘビーユーザーは Anki 自体にすでに大量の知識資産が
 ## どのパターンが良いのか?
 どのパターンがよいかはそれぞれメリットデメリットのトレードオフがあるので自分の運用(対象とするドメインや必要時間など)によって決める必要がある。
 
-ただ、ナレッジベースそのものを[ZettelkastenやLYTで作成すること自体に学習効能はあるので](https://zettelkasten.sorenbjornstad.com/#AnkiZettelkastenIsomorphism)テスト対策などでなければパターン(1)でナレッジベースを作成することに注力しその過程で Anki 化するのがよいかもしれない。
+ただ、ナレッジベースそのものを [ZettelkastenやLYTで作成すること自体に学習効能はあるので](https://zettelkasten.sorenbjornstad.com/#AnkiZettelkastenIsomorphism) テスト対策などでなければパターン(1)でナレッジベースを作成することに注力しその過程で Anki 化するのがよいかもしれない。
 
 基本的には内容やプロジェクト、時間によってどちらのパターンも両方利用したりミックスするのがよいと思われる。
 

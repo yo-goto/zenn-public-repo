@@ -14,7 +14,7 @@ aliases: 記事『fish shellで一気にファイルをsourceするプラグイ�
 
 ## モチベーション
 
-[前回の記事](https://zenn.dev/estra/articles/google-search-from-fish-shell)で、コマンドラインから google 検索をできるようにする fish 関数の開発について書きましたが、それを plugin manager である**fisher**を使って plugin としてインストールできるように Github のリポジトリで開発をすすめました。
+[前回の記事](https://zenn.dev/estra/articles/google-search-from-fish-shell) で、コマンドラインから google 検索をできるようにする fish 関数の開発について書きましたが、それを plugin manager である**fisher**を使って plugin としてインストールできるように GitHub のリポジトリで開発をすすめました。
 
 https://github.com/yo-goto/ggl.fish
 
@@ -113,7 +113,7 @@ $ source ./completions/gll.fish
 - **Builtin** (内部コマンド: Internal command) : fish shell に組み込まれて提供されているコマンド類(`and`, `argparse`, `for` など)
 - **External command** (外部コマンド) : 実行可能ファイル(fish 自体とは関係のないプログラム)で、`/bin` や `/usr/bin`、`/usr/local/bin`、`/opt/homebrew/bin/` といったディレクトリの種類ごとに配置されている。OS にもともと入っている**UNIX command**(OS に同梱されていることから**included command**とも呼ばれることもあるらしい[^1])や、Homebrew などを使って自分で入れることもできるパッケージのコマンド。
 
-[^1]: [Command-line interface - Wikiwand](https://www.wikiwand.com/en/Command-line_interface)の"Anatomy of a shell CLI"の項目では、コマンドは通常、internal command, inclueded command, external command の 3 つのうちのどれかであると記載されている。
+[^1]: [Command-line interface - Wikiwand](https://www.wikiwand.com/en/Command-line_interface) の"Anatomy of a shell CLI"の項目では、コマンドは通常、internal command, inclueded command, external command の 3 つのうちのどれかであると記載されている。
 
 :::message
 External command(外部コマンド)については、それぞれのディレクトリには以下のような種類のコマンドが格納されています。
@@ -251,7 +251,7 @@ Bash でのコマンドサーチも同様です。
 
 function → builtin の順番でタイプされたコマンド名を探し、該当するものがなければ、`$PATH` 変数に格納されている各ディレクトリに含まれているその名前の実行可能ファイルを検索します。
 
-fish でも同様に[$PATHという特殊変数](https://fishshell.com/docs/current/language.html#special-variables)にコマンドの検索対象となるディレクトリが収められています。
+fish でも同様に [$PATHという特殊変数](https://fishshell.com/docs/current/language.html#special-variables) にコマンドの検索対象となるディレクトリが収められています。
 
 ```shell
 ❯ echo $PATH
@@ -291,11 +291,11 @@ man is /usr/bin/man
 ```
 
 :::message
-mac などのマシンに元々入っている基本的なコマンドのいくつかは**UNIX command**と呼ばれ、[Unix-likeなOS](https://www.wikiwand.com/en/Unix-like)にはそれぞれの実装で同梱されています。
+mac などのマシンに元々入っている基本的なコマンドのいくつかは**UNIX command**と呼ばれ、[Unix-likeなOS](https://www.wikiwand.com/en/Unix-like) にはそれぞれの実装で同梱されています。
 
 参考: https://www.wikiwand.com/en/List_of_Unix_commands
 
-Linux の多くのディストリビューションに付随している UNIX コマンドは、[GNU](https://www.wikiwand.com/ja/GNU/Linux)という OS のユーティリティとして提供されているものであり、後述する `find` コマンドなどは GNU では[POSIX](https://www.wikiwand.com/en/POSIX)と呼ばれる UNIX 系 OS の標準規格に指定されていない大量の追加機能が実装されているそうです。
+Linux の多くのディストリビューションに付随している UNIX コマンドは、[GNU](https://www.wikiwand.com/ja/GNU/Linux) という OS のユーティリティとして提供されているものであり、後述する `find` コマンドなどは GNU では [POSIX](https://www.wikiwand.com/en/POSIX) と呼ばれる UNIX 系 OS の標準規格に指定されていない大量の追加機能が実装されているそうです。
 
 参考: https://www.wikiwand.com/en/List_of_GNU_Core_Utilities_commands
 :::
@@ -549,6 +549,6 @@ end
 - テストディレクトリ(`test/` や `tests/`)を source させる
 - 最近変更したファイルのみを source させる
 
-興味のある方は Github でソースコードを公開していますので確認してみてください。
+興味のある方は GitHub でソースコードを公開していますので確認してみてください。
 
 https://github.com/yo-goto/source-fish

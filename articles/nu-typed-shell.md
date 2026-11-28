@@ -20,13 +20,13 @@ https://www.nushell.sh
 
 ![エラーメッセージの画像](/images/nushell/img_nushell-error.png) *Nushellでの分かりやすいエラーメッセージ*
 
-使い始めてからまだ1ヶ月ぐらいですが、かなり奥が深く一つの記事で解説しきるのは難しいので、この記事では基本体な設定と型とコマンドについて重点をおいて最後は具体的なカスタムコマンドの定義をいくつか取り上げて解説したいとおもいます。
+使い始めてからまだ 1 ヶ月ぐらいですが、かなり奥が深く一つの記事で解説しきるのは難しいので、この記事では基本体な設定と型とコマンドについて重点をおいて最後は具体的なカスタムコマンドの定義をいくつか取り上げて解説したいとおもいます。
 
 ## Nushellとは
 
-Nushell とは "**A new type of shell**" を謳っている通り、伝統的なUnixシェルとは異なるモダンなシェルです。読み方はそのまま new shell[^0] (新しいシェル)で、[Rust](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwid5Lqfit6IAxV4s1YBHV_VMrwQFnoECAkQAQ&url=https%3A%2F%2Fwww.rust-lang.org%2Fja&usg=AOvVaw0PogFTF2sEQdAfjFAaO8L4&opi=89978449) 言語で開発されており、以下のような特徴があります。
+Nushell とは "**A new type of shell**" を謳っている通り、伝統的な Unix シェルとは異なるモダンなシェルです。読み方はそのまま new shell[^0] (新しいシェル)で、[Rust](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwid5Lqfit6IAxV4s1YBHV_VMrwQFnoECAkQAQ&url=https%3A%2F%2Fwww.rust-lang.org%2Fja&usg=AOvVaw0PogFTF2sEQdAfjFAaO8L4&opi=89978449) 言語で開発されており、以下のような特徴があります。
 
-[^0]: 公式で読み方が記載されていませんが、[Youtubeの動画](https://youtu.be/pNPQ4_tTKuc?si=HMg8_XsGMyIkit_b)で聞く限り new と発音していますね
+[^0]: 公式で読み方が記載されていませんが、[Youtubeの動画](https://youtu.be/pNPQ4_tTKuc?si=HMg8_XsGMyIkit_b) で聞く限り new と発音していますね
 
 - クロスプラットフォームシェル(Linux, macOS, Windows, ...)
 - 既存データフォーマットとの連携(json, csv, toml, yaml, ...)
@@ -37,15 +37,15 @@ Nushell とは "**A new type of shell**" を謳っている通り、伝統的な
 - スコープされた環境
 - デフォルトでイミュータブルな変数
 - パターンマッチング
-- SQLライクな条件記述
-- LSP、IDEサポートの提供
-- GitHub Actionsでの利用が可能
+- SQL ライクな条件記述
+- LSP、IDE サポートの提供
+- GitHub Actions での利用が可能
 
 Nushell はシェルでもあると同時にプログラミング言語でもあり、２つの機能的な側面が一つのパッケージとして完全に統合されて提供されています。Nushell のデザイン目標は**シンプルなコマンドをパイプラインで組み合わせて利用する Unix の思想を背景に、以下のような様々な領域からヒントを得てモダンな開発スタイルを構築すること**です。
 
-- [Bash](https://www.gnu.org/software/bash/)のような伝統的なシェル
-- [PowerShell](https://github.com/PowerShell/PowerShell)のようなオブジェクトベースのシェル
-- [TypeScript](https://www.typescriptlang.org)のような漸進的型付け
+- [Bash](https://www.gnu.org/software/bash/) のような伝統的なシェル
+- [PowerShell](https://github.com/PowerShell/PowerShell) のようなオブジェクトベースのシェル
+- [TypeScript](https://www.typescriptlang.org) のような漸進的型付け
 - 関数型プログラミング
 - システムプログラミング
 
@@ -53,7 +53,7 @@ fish 然り、そもそもシェルは「コマンド」という非常に小さ
 
 ## 開発者
 
-開発者には、[TypeScript の開発](https://devblogs.microsoft.com/typescript/announcing-typescript-1-0/)や、[Rust のエラーメッセージのデザイン](https://blog.rust-lang.org/2016/08/10/Shape-of-errors-to-come.html)などに携わっていた Sophia J. Turner という方がコアメンバーとして入っており(現在は管理メンバーから外れて引き継いだとのこと[^1])、Nushell は TypeScript と Rust の息吹が随所に感じられる言語となっています。Sophia 氏の次のブログ記事では Nushell が bash/zsh/fish/PowerShell とどのように違うか、POSIX にしない理由、構造化データがなぜ重要なのかといった理由が語られています。
+開発者には、[TypeScript の開発](https://devblogs.microsoft.com/typescript/announcing-typescript-1-0/) や、[Rust のエラーメッセージのデザイン](https://blog.rust-lang.org/2016/08/10/Shape-of-errors-to-come.html) などに携わっていた Sophia J. Turner という方がコアメンバーとして入っており(現在は管理メンバーから外れて引き継いだとのこと[^1])、Nushell は TypeScript と Rust の息吹が随所に感じられる言語となっています。Sophia 氏の次のブログ記事では Nushell が bash/zsh/fish/PowerShell とどのように違うか、POSIX にしない理由、構造化データがなぜ重要なのかといった理由が語られています。
 
 [^1]: https://www.sophiajt.com/following-new-paths-ahead/
 
@@ -69,7 +69,7 @@ https://youtu.be/qpIHMr-A4yU?si=oDyyNNdfyqIwS1F7
 
 ### インストール
 
-macOSならHomebrewなどでのインストールが簡単です。
+macOS なら Homebrew などでのインストールが簡単です。
 
 ```sh:macOS/Linux
 # Homebrew
@@ -96,7 +96,7 @@ winget install nushell
 
 #### 設定ファイルの場所
 
-ここでは macOS での環境構築について説明します。fish 以上に Nushell はPOSIXに準拠しておらず、意図的にログインシェルにはしないようにしていますので注意してください。(※ログインシェルは zsh を想定します)。
+ここでは macOS での環境構築について説明します。fish 以上に Nushell は POSIX に準拠しておらず、意図的にログインシェルにはしないようにしていますので注意してください。(※ログインシェルは zsh を想定します)。
 
 Nushell の環境設定は `XDG_CONFIG_HOME` という環境変数にあるロケーションを見るようになっており、macOS では少し設定がしずらい状況にあります。最新バージョン(0.98.0)においても、`$HOME/.config` 配下を見るようにはなっていないので `.zshrc` などで以下のように環境変数を export します。
 
@@ -104,7 +104,7 @@ Nushell の環境設定は `XDG_CONFIG_HOME` という環境変数にあるロ�
 export XDG_CONFIG_HOME="$HOME/.config"
 ```
 
-これで他のdotfilesなどの設定と同じ様に `~/.config` などに設定ファイルを配置できいます。
+これで他の dotfiles などの設定と同じ様に `~/.config` などに設定ファイルを配置できいます。
 
 :::message
 Nushell が [Alacritty](https://alacritty.org/config-alacritty.html) のように複数のロケーションを見てくれれば楽なのですがね。
@@ -172,7 +172,7 @@ Nushell は起動時に `.nu` 拡張子のスクリプトファイルをロー�
 
 #### 環境変数とPATHの設定
 
-`env.nu` に以下のように環境変数やPATHなどの設定を記述することでパスを通すことができます。それぞれの環境変数は `$env` 配下に設定するようにして、`PATH` も同様に `$env.PATH` 配下に設定します。変数の参照については後で改めて解説しますが他のシェルと同じ様に `$` を変数名にプレフィックスして `$env` のように参照することが可能です。
+`env.nu` に以下のように環境変数や PATH などの設定を記述することでパスを通すことができます。それぞれの環境変数は `$env` 配下に設定するようにして、`PATH` も同様に `$env.PATH` 配下に設定します。変数の参照については後で改めて解説しますが他のシェルと同じ様に `$` を変数名にプレフィックスして `$env` のように参照することが可能です。
 
 ```sh:.env.nu
 # PATHに関連する環境変数の設定
@@ -226,8 +226,8 @@ PATH の書き方はまさにパイプライン(`|`)を使ったコマンドの�
 └── env.nu
 ```
 
-:::details fishの設定
-fish shell(とfisher)を使っている人は気付いたかもしれませんが、これはfishでの設定と同じ構成になるようにしています。
+:::details fish の設定
+fish shell(と fisher)を使っている人は気付いたかもしれませんが、これは fish での設定と同じ構成になるようにしています。
 
 ```sh
 .
@@ -238,9 +238,9 @@ fish shell(とfisher)を使っている人は気付いたかもしれません�
 ```
 :::
 
-設定を分割するには、`source`コマンドによる設定の読み込みや、モジュールシステム用の`use`コマンドによるカスタムコマンドのimportを行うことで可能となります。
+設定を分割するには、`source` コマンドによる設定の読み込みや、モジュールシステム用の `use` コマンドによるカスタムコマンドの import を行うことで可能となります。
 
-まず、基本的な設定の分割ですが、aliasやthemeといったものは散らかりがちなので `conf.d` というディレクトリを作成しておいて、それぞれ `alias.nu` と `theme.nu` というファイルに定義しておきます。`conf.d/index.nu` ではそれらの設定ファイルを `source` コマンドで読み込みます。
+まず、基本的な設定の分割ですが、alias や theme といったものは散らかりがちなので `conf.d` というディレクトリを作成しておいて、それぞれ `alias.nu` と `theme.nu` というファイルに定義しておきます。`conf.d/index.nu` ではそれらの設定ファイルを `source` コマンドで読み込みます。
 
 ```nu:conf.d/index.nu
 source theme.nu
@@ -259,7 +259,7 @@ source conf.d/index.nu
 source completions/index.nu
 ```
 
-カスタムコマンドについては `source` でもできるのですが、どうせなら[モジュールシステム](https://www.nushell.sh/book/modules.html#modules-from-directories)を使おうということで、それぞれのカスタムコマンドには `export` コマンドを付与しておきます。後で解説する、`mkdir-cd` というコマンド定義では以下のように `def` コマンドの頭に `export` を付けます。
+カスタムコマンドについては `source` でもできるのですが、どうせなら [モジュールシステム](https://www.nushell.sh/book/modules.html#modules-from-directories) を使おうということで、それぞれのカスタムコマンドには `export` コマンドを付与しておきます。後で解説する、`mkdir-cd` というコマンド定義では以下のように `def` コマンドの頭に `export` を付けます。
 
 ```nu:f-mkdir-cd.nu
 export def --env mkdir-cd [dirname: path] {
@@ -268,7 +268,7 @@ export def --env mkdir-cd [dirname: path] {
 }
 ```
 
-そしで、`functions` ディレクトリ内の `mod.nu` というファイルを作成して、各カスタムコマンドのimportと再exportを以下の形式で行います。
+そしで、`functions` ディレクトリ内の `mod.nu` というファイルを作成して、各カスタムコマンドの import と再 export を以下の形式で行います。
 
 ```nu:functions/mod.nu
 export use f-ggl.nu *
@@ -278,7 +278,7 @@ export use f-lt.nu *
 export use f-mkdir-cd.nu *
 ```
 
-そして、`config.nu` で以下の様にimportすることでカスタムコマンドの利用ができるようになります。
+そして、`config.nu` で以下の様に import することでカスタムコマンドの利用ができるようになります。
 
 ```nu:config.nu
 # 関数の利用
@@ -289,7 +289,7 @@ use functions/
 
 https://starship.rs
 
-Nushell 同様に Rust 言語で開発されたクロスシェルのプロンプトスタイル設定が可能なStartshipの設定を[公式の方法](https://starship.rs/guide/)で行っておきます。まずは、`env.nu` ファイルに以下を書き込みます。
+Nushell 同様に Rust 言語で開発されたクロスシェルのプロンプトスタイル設定が可能な Startship の設定を [公式の方法](https://starship.rs/guide/) で行っておきます。まずは、`env.nu` ファイルに以下を書き込みます。
 
 ```nu:env.nu
 mkdir ~/.cache/starship
@@ -302,13 +302,13 @@ starship init nu | save -f ~/.cache/starship/init.nu
 use ~/.cache/starship/init.nu
 ```
 
-これで Nushell を起動した時にStarshipが使えるようになります。
+これで Nushell を起動した時に Starship が使えるようになります。
 
 なお、Starship 自体の設定は `~/.config/starship.toml` に書き込みます。
 
 ## データ型
 
-Nushell の機能で特に強力なのが型システムであり、文字列により標準入出力に頼るトラディショナルなUnixシェルとは異なり、漸進的型付けのシステムや構造的データ型を利用して、あらゆる箇所に型をつけることができるようになっています。
+Nushell の機能で特に強力なのが型システムであり、文字列により標準入出力に頼るトラディショナルな Unix シェルとは異なり、漸進的型付けのシステムや構造的データ型を利用して、あらゆる箇所に型をつけることができるようになっています。
 
 これによってコマンド実行時の型の不一致を検知して分かりやすくエラーメッセージとして表示することができます。
 
@@ -335,7 +335,7 @@ https://github.com/nushell/vscode-nushell-lang
 
 ### 基本的な型と値
 
-Nushellでは以下のような基本型が提供されており、この他にも特殊な型が複数校用意されています。
+Nushell では以下のような基本型が提供されており、この他にも特殊な型が複数校用意されています。
 
 型 | 値
 --|--
@@ -367,7 +367,7 @@ int
 
 ### 特殊な型
 
-漸進的型付けを採用しているため、オプショナルな型付けが可能で、コンパイルタイムとランタイムで型チェックを行います。漸進的型付けのシステムにおける静的に未知な型である [Dynamic type](https://en.wikipedia.org/wiki/Gradual_typing) (TypeScriptで言うところの `any` 型)に相当する `any` 型や、`null` という単一項からなる [Unit type](https://en.wikipedia.org/wiki/Unit_type) である `nothing` 型が利用できるようになっており、柔軟な型システムとなっています。
+漸進的型付けを採用しているため、オプショナルな型付けが可能で、コンパイルタイムとランタイムで型チェックを行います。漸進的型付けのシステムにおける静的に未知な型である [Dynamic type](https://en.wikipedia.org/wiki/Gradual_typing) (TypeScript で言うところの `any` 型)に相当する `any` 型や、`null` という単一項からなる [Unit type](https://en.wikipedia.org/wiki/Unit_type) である `nothing` 型が利用できるようになっており、柔軟な型システムとなっています。
 
 #### any
 
@@ -385,7 +385,7 @@ https://www.nushell.sh/lang-guide/chapters/types/basic_types/any.html
 
 https://www.nushell.sh/lang-guide/chapters/types/basic_types/nothing.html
 
-`nothing` 型は「値がないこと」を表現する型です。TypeScriptでは`void`型や`null`型が近いです。NushellではTS同様に`null`という値があり、この単一項からなるUnit typeとして`nothing`型が利用されます。
+`nothing` 型は「値がないこと」を表現する型です。TypeScript では `void` 型や `null` 型が近いです。Nushell では TS 同様に `null` という値があり、この単一項からなる Unit type として `nothing` 型が利用されます。
 
 ```sh
 > null | describe
@@ -444,7 +444,7 @@ Nushell では以下の構造化データ型(structured data types)が利用で�
 レコード(`record`) |	`{name:"Nushell", lang: "Rust"}`
 テーブル(`table`) | `[{x:12, y:15}, {x:8, y:9}]`, `[[x, y]; [12, 15], [8, 9]]`
 
-変数宣言では以下のようになります。なお`table`型の値は内部的には`record`の`list`となっています。
+変数宣言では以下のようになります。なお `table` 型の値は内部的には `record` の `list` となっています。
 
 ```nu
 # list型
@@ -463,7 +463,7 @@ let t: table<x: int, y: int> = [
 ]
 ```
 
-公式ドキュメントには明示されていませんが、以下のソースコードの部分で２つの型の互換性チェックを行っているようで、構造的部分型付け(**structural subtyping**)のシステムになっているようです。これによって $record \langle a: int, b: int \rangle <: record \langle a: int \rangle$ といった互換性があります。`any`型などはいずれの型とも互換性あり(`true`)としているがわかるかと思います。
+公式ドキュメントには明示されていませんが、以下のソースコードの部分で２つの型の互換性チェックを行っているようで、構造的部分型付け(**structural subtyping**)のシステムになっているようです。これによって $record \langle a: int, b: int \rangle <: record \langle a: int \rangle$ といった互換性があります。`any` 型などはいずれの型とも互換性あり(`true`)としているがわかるかと思います。
 
 https://github.com/nushell/nushell/blob/a948ec6c2cd2d2486589e73e701bd2c0a91a7547/crates/nu-parser/src/type_check.rs#L10-L69
 
@@ -588,16 +588,16 @@ Error: nu::compile::assignment_requires_mutable_variable
 
 ## パイプライン
 
-トラディショナルなUnixシェルでは文字列による標準入出力を使って複数のコマンドを組み合わせ処理するパイプラインという技術を利用しています。
+トラディショナルな Unix シェルでは文字列による標準入出力を使って複数のコマンドを組み合わせ処理するパイプラインという技術を利用しています。
 
 ### 外部コマンドとの組み合わせ
 
-Nushellのビルトインコマンド(内部コマンド)同士のパイプラインではNushellのデータ型を使ったやり取りがおこなわれますが、外部コマンドが絡んだ以下のようなパターンでは、それぞれうまく機能するように調整されています。
+Nushell のビルトインコマンド(内部コマンド)同士のパイプラインでは Nushell のデータ型を使ったやり取りがおこなわれますが、外部コマンドが絡んだ以下のようなパターンでは、それぞれうまく機能するように調整されています。
 
 
-- (1) `内部コマンド | 外部コマンド` : 内部コマンドの出力は文字列に変換されて外部コマンドの`stdin`へと送信される
-- (2) `外部コマンド | 内部コマンド` : 外部コマンドの出力は自動的にUTF-8テキストへと変換されて内部コマンドへと送信される
-- (3) `外部コマンド | 外部コマンド` : Bashなどの他のシェルと同様に扱われる
+- (1) `内部コマンド | 外部コマンド` : 内部コマンドの出力は文字列に変換されて外部コマンドの `stdin` へと送信される
+- (2) `外部コマンド | 内部コマンド` : 外部コマンドの出力は自動的に UTF-8 テキストへと変換されて内部コマンドへと送信される
+- (3) `外部コマンド | 外部コマンド` : Bash などの他のシェルと同様に扱われる
 
 ### 特殊な in 変数
 
@@ -631,7 +631,7 @@ def greet [name] {
 `return` コマンドで明示的に返り値とすることも可能です。
 :::
 
-Nushellでは型注釈はオプショナルなので、上記コマンドのパラメータ `name` は `any` 型として推論されますが、型注釈を施すと以下のようにできます。
+Nushell では型注釈はオプショナルなので、上記コマンドのパラメータ `name` は `any` 型として推論されますが、型注釈を施すと以下のようにできます。
 
 ```nu
 def greet [name: string] -> list<string> {
@@ -768,7 +768,7 @@ The string is not: ~
 
 #### vscode のラッパーコマンド
 
-次は、vscode のCLIコマンド(`code`)のラッパーコマンドとなる`vs`コマンドを定義します。
+次は、vscode の CLI コマンド(`code`)のラッパーコマンドとなる `vs` コマンドを定義します。
 
 ```nu:f-vs.nu
 # vscodeのラッパー
@@ -786,7 +786,7 @@ export def vs [
 
 これもパス文字列をパラメータとして受ける場合には `path` 型として型注釈を施す必要があります。この時、`vs` とだけコマンドを実行した場合にはカレントディレクトリの vscode で開きたいのでデフォルト引数として `.` カレントディレクトリを指定します。
 
-また、Insiderバージョンを使いたい場合があるので、その場合に備えてパラメータに `--insider` または省略版の `-i` と取るように定義します。
+また、Insider バージョンを使いたい場合があるので、その場合に備えてパラメータに `--insider` または省略版の `-i` と取るように定義します。
 
 そして、外部コマンドを明示的に指定する場合には `^commandName` のように頭にキャレットをつけるようにします。これで名前が他のカスタムコマンドや内部コマンドと衝突することを避けることができます。
 
@@ -823,7 +823,7 @@ Input/output types:
 
 #### eza のオプションラッパー
 
-次はモダンな`ls`コマンドである [`eza`](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwi18YOuxNiIAxV4lFYBHf_NFFQQFnoECBUQAQ&url=https%3A%2F%2Fgithub.com%2Feza-community%2Feza&usg=AOvVaw37eaziSid2ANrcBeH3wcXU&opi=89978449) (`exa` のメンテナンス版)の `--tree` オプションによるツリー表示で、その深さを決める `--level` オプションを使いやすくするためのラッパーコマンド `lt` を定義します。
+次はモダンな `ls` コマンドである [`eza`](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwi18YOuxNiIAxV4lFYBHf_NFFQQFnoECBUQAQ&url=https%3A%2F%2Fgithub.com%2Feza-community%2Feza&usg=AOvVaw37eaziSid2ANrcBeH3wcXU&opi=89978449) (`exa` のメンテナンス版)の `--tree` オプションによるツリー表示で、その深さを決める `--level` オプションを使いやすくするためのラッパーコマンド `lt` を定義します。
 
 ```nu:f-lt.nu
 # ezaのツリー表示
@@ -879,8 +879,8 @@ vscode では単に `-i` という形でしたが、このコマンドのフラ�
 
 ## 終わり
 
-いかがでしたでしょうか。自分もNushellを使い始めて日が浅いので細かいことについてはまだ調査中ですが、型がついていたり、TypeScriptのようなエディタ上での書き味でシェルスクリプトが書けるので非常に気に入っています。
+いかがでしたでしょうか。自分も Nushell を使い始めて日が浅いので細かいことについてはまだ調査中ですが、型がついていたり、TypeScript のようなエディタ上での書き味でシェルスクリプトが書けるので非常に気に入っています。
 
 まだまだ開発途中のシェルなので、fish shell の方が優れている部分もいくつかあります。例えば補完周りの機能は圧倒的に fish shell の方が良いですし、`abbr` といった便利なシステムもありません。なにより fish shell の方がユーザーフレンドリーで初心者にも分かりやすいです。ただ、型システムや構造化データ、パイプラインを全面に押し出した設計などは、他のプログラミング言語でそういったものに慣れていると非常に使い勝手の良いシェルに思えてきます。
 
-自分のようにTypeSciptを使っている方であれば気に入ると思うので是非使ってみてください。
+自分のように TypeScipt を使っている方であれば気に入ると思うので是非使ってみてください。
