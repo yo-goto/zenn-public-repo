@@ -10,7 +10,7 @@ aliases: AST本『参考文献』
 
 ## Algebraic Subtyping
 
-部分型を型システムに持つ言語の代数的構造については Stephen Dolan 氏の "Algebraic Subtyping" という PhD 論文が非常に参考になります。この論文は英国コンピュータ協会(BCS: British Computer Society)が[2017年に開いたコンペ](https://www.bcs.org/events/awards-and-competitions/distinguished-dissertations/previous-winners/2017-competition/)の優勝論文であり、部分型の型システムに ML-like な型推論を組み込むという内容です。
+部分型を型システムに持つ言語の代数的構造については Stephen Dolan 氏の "Algebraic Subtyping" という PhD 論文が非常に参考になります。この論文は英国コンピュータ協会(BCS: British Computer Society)が [2017年に開いたコンペ](https://www.bcs.org/events/awards-and-competitions/distinguished-dissertations/previous-winners/2017-competition/) の優勝論文であり、部分型の型システムに ML-like な型推論を組み込むという内容です。
 
 https://www.bcs.org/media/2128/algebraic-subtyping.pdf
 

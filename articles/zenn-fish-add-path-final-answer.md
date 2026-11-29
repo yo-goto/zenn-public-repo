@@ -813,7 +813,7 @@ set -U fish_user_paths $HOME/.deno/bin $fish_user_paths
 先述した引用では「パスがどんどん長くなる」と言及されていますが、完全にこのパターンのことです。
 
 > Or you can modify $fish_user_paths yourself, but you should be careful not to append to it unconditionally in config.fish, or it will grow longer and longer.
->`$fish_user_paths`を自身で修正することも可能ですが、`config.fish`では無条件で追加しないように注意する必要があります。そうしないと、`$fish_user_paths` はどんどん長くなっていきます。
+>`$fish_user_paths` を自身で修正することも可能ですが、`config.fish` では無条件で追加しないように注意する必要があります。そうしないと、`$fish_user_paths` はどんどん長くなっていきます。
 > [fish documents: $PATH](https://fishshell.com/docs/current/tutorial.html#path) より引用
 
 もし `config.fish` で `set -U fish_user_paths` をやるなら `PATH` のときに説明したようにすべての要素を書くようにします。
@@ -923,7 +923,7 @@ https://github.com/fish-shell/fish-shell/issues/5456
 >We ship functions called export and setenv for compatibility. These are simple shims that can be used to help you ease in to fish. If you wish to write idiomatic fish code, use set -x. (There's also a bit of overhead associated with these functions, but it should be minimal)
 
 `type` で関数定義が見られるので興味有る方は確認してみてください。
-↓ Github にあるソースコード。
+↓ GitHub にあるソースコード。
 https://github.com/fish-shell/fish-shell/blob/master/share/functions/export.fish
 https://github.com/fish-shell/fish-shell/blob/master/share/functions/setenv.fish
 
@@ -1069,12 +1069,12 @@ https://github.com/fish-shell/fish-shell/pull/8455
 >[andmis commented on 19 Nov 2021](https://github.com/fish-shell/fish-shell/pull/8455#issuecomment-973170023)
 >Have you considered making it illegal to set universal variables as exportable, and warning when launching a fish instance if there is an environment variable whose name collides with that of a universal variable?
 >
->ユニバーサル変数を export 可能であるものとしてセット出来るの禁止して、変数名がユニバーサル変数名と衝突している環境変数がある場合に fish インスタンスの起動時に警告を出すようにしてみるのはどうですか?
+>ユニバーサル変数を export 可能であるものとしてセット出来るのを禁止して、変数名がユニバーサル変数名と衝突している環境変数がある場合に fish インスタンスの起動時に警告を出すようにしてみるのはどうですか?
 
 >[ridiculousfish commented on 19 Nov 2021](https://github.com/fish-shell/fish-shell/pull/8455#issuecomment-973299305)
 >Exported universal variables are very useful, e.g. `$EDITOR`, so we certainly want to preserve that.
 >
->例えば `$EDITOR` など、エクスポートされたユニバーサル変数をはとても役に立つ。なのでこの機能は維持したいと思っています。
+>例えば `$EDITOR` など、エクスポートされたユニバーサル変数はとても役に立つ。なのでこの機能は維持したいと思っています。
 
 >[andmis commented on 19 Nov 2021](https://github.com/fish-shell/fish-shell/pull/8455#issuecomment-973359992)
 >Interesting -- I do set `-gx EDITOR vim` in my `config.fish`. But I made that decision a long time ago before I really knew my way around fish, and particularly before I even understood what universal variables are. Is there a reason to make things like `EDITOR`, `PYTHONPATH`, etc., universal instead of setting them as `-gx` in `config.fish`?
@@ -1105,7 +1105,7 @@ https://github.com/fish-shell/fish-shell/pull/8455
 
 # 結論
 
-以下、２つのパターンではやることがが少しずつ異なるので違いを意識する必要があります。
+以下、２つのパターンではやることが少しずつ異なるので違いを意識する必要があります。
 
 - `config.fish` でパスを通す場合
 - コマンドラインからパスを通す場合

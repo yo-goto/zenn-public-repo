@@ -400,7 +400,7 @@ type I4 = Identical<O1, O2>;
 :::message
 元ネタは、TypeScript リポジトリの [このissueのコメント](https://github.com/microsoft/TypeScript/issues/27024#issuecomment-421529650) で、型の名前は `Equals` として紹介されており、Type Challenge の [Utils](https://github.com/type-challenges/type-challenges/blob/main/utils/index.d.ts#L7-L9) としても実装されています。
 
-この型についての解説は[リポジトリにあったこの解答](https://github.com/type-challenges/type-challenges/discussions/9100#discussioncomment-6896958)が詳しいので参照してください。
+この型についての解説は [リポジトリにあったこの解答](https://github.com/type-challenges/type-challenges/discussions/9100#discussioncomment-6896958) が詳しいので参照してください。
 :::
 
 ## 同値類と商集合
@@ -424,11 +424,11 @@ $$
 - 推移律 (transitive) : $A \equiv B \land B \equiv C \Rightarrow A \equiv C$
 
 :::message
-二つの型が相互に部分型関係(順序関係)であるときにそれらの型に同値関係($\equiv$)があるものとして扱うというのは、筆者が勝手に思いついたアイデアなどでなく、順序理論やプログラミング言語の世界でもよくあることで、例えば Kotlin 言語の仕様書にある[部分型のセクション](https://kotlinlang.org/spec/type-system.html?paragraph=,subtyping,3#subtyping-rules)などに見られます。
+二つの型が相互に部分型関係(順序関係)であるときにそれらの型に同値関係($\equiv$)があるものとして扱うというのは、筆者が勝手に思いついたアイデアなどでなく、順序理論やプログラミング言語の世界でもよくあることで、例えば Kotlin 言語の仕様書にある [部分型のセクション](https://kotlinlang.org/spec/type-system.html?paragraph=,subtyping,3#subtyping-rules) などに見られます。
 
 > Two types $A$ and $B$ are equivalent ($A \equiv B$), iff $A <: B \land B <: A$.
 
-Scala 言語の[仕様書にある同値関係のセクション](https://www.scala-lang.org/files/archive/spec/3.4/03-types.html#equivalence)では以下のように同値関係が定義されています。Scala の場合は直接の部分型関係ではなく conformance という拡張された概念を利用しているようです。
+Scala 言語の [仕様書にある同値関係のセクション](https://www.scala-lang.org/files/archive/spec/3.4/03-types.html#equivalence) では以下のように同値関係が定義されています。Scala の場合は直接の部分型関係ではなく conformance という拡張された概念を利用しているようです。
 
 > Equivalence is defined as mutual conformance.
 > $S =:= T$ if and only if both $S <: T$ and $T <: S$

@@ -180,7 +180,7 @@ $h \circ g: 2 \rightarrow 4$ | $2 \le 3 \land 3 \le 4 \Rightarrow 2 \le 4$ | $2 
 $h \circ (g \circ f): 1 \rightarrow 4$ | $1 \le 3 \land 3 \le 4 \Rightarrow 1 \le 4$ | $1 \le 4$
 $(h \circ g) \circ f: 1 \rightarrow 4$ | $1 \le 2 \land 2 \le 4 \Rightarrow 1 \le 4$ | $1 \le 4$
 
-射の合成の順番は論理和 $\land$ の前後の順番に対応させたわけですが、そもそも論理和という演算はそのオペランドの順番を変更しても結果は変わらないということが[代数法則である可換律](https://en.wikipedia.org/wiki/Logical_disjunction)(commutativity)によって定められています。したがって、推移律を表す論理式についてオペランドの順番をどのように書こうが同じ結果になります。
+射の合成の順番は論理和 $\land$ の前後の順番に対応させたわけですが、そもそも論理和という演算はそのオペランドの順番を変更しても結果は変わらないということが [代数法則である可換律](https://en.wikipedia.org/wiki/Logical_disjunction)(commutativity)によって定められています。したがって、推移律を表す論理式についてオペランドの順番をどのように書こうが同じ結果になります。
 
 最後に単位律を考えると、単位律はある対象 $a$ についての恒等射 $id_a$ とその対象から別の対象 $b$ へ接続する射 $f: a \rightarrow b$ との合成が $f$ 自体となるということを表現しています。$id_a \circ f$ という射の合成は推移律の論理式 $a \le b \land a \le a \Rightarrow a \le b$ に相当するので合成結果は $a \le b$ を表す $f$ そのものになります。
 
@@ -919,7 +919,7 @@ https://tomasp.net/blog/variance-explained.aspx/
 
 C# のプリミティブ型は TypeScript よりも数が多く、特に数値に関する型はデータサイズとして詳細化されています。型システムの特徴としては `void` 型がユニット型に相当し、トップ型は [`object`](https://learn.microsoft.com/ja-jp/dotnet/csharp/language-reference/builtin-types/reference-types#the-object-type) 型となりますが、ボトム型は存在しません。
 
-以下の図は[公式ドキュメント](https://learn.microsoft.com/ja-jp/dotnet/csharp/fundamentals/types/#the-common-type-system)を参考にした型の基本配置です。かなり省略されているようなので注意してください。
+以下の図は [公式ドキュメント](https://learn.microsoft.com/ja-jp/dotnet/csharp/fundamentals/types/#the-common-type-system) を参考にした型の基本配置です。かなり省略されているようなので注意してください。
 
 ```mermaid
 graph BT
@@ -962,7 +962,7 @@ SS & SA & UC --> O
 
 `System` という名前空間がありますが、それぞれの型にはエイリアスがついており、通常は短いエイリアスの方を利用して型宣言などを行うようです(例えば `System.Object` 型なら `object` 型としてエイリアスが存在する)。
 
-さて、C# には [`IEnumerable<T>`](https://learn.microsoft.com/ja-jp/dotnet/api/system.collections.generic.ienumerable-1?view=net-8.0) というインターフェース型が存在します。この型は公式の[共変性と反変性のドキュメント](https://learn.microsoft.com/ja-jp/dotnet/csharp/programming-guide/concepts/covariance-contravariance/)によると共変とのことです。
+さて、C# には [`IEnumerable<T>`](https://learn.microsoft.com/ja-jp/dotnet/api/system.collections.generic.ienumerable-1?view=net-8.0) というインターフェース型が存在します。この型は公式の [共変性と反変性のドキュメント](https://learn.microsoft.com/ja-jp/dotnet/csharp/programming-guide/concepts/covariance-contravariance/) によると共変とのことです。
 
 ```cs
 IEnumerable<string> strings = new List<string>();

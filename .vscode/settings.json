@@ -1,11 +1,4 @@
 {
-  // エディタの基本設定
-  "editor.formatOnSave": true,
-  "editor.defaultFormatter": "denoland.vscode-deno",
-
-  // deno
-  "deno.enable": true,
-
   // "Git commit message" 設定
   "vscodeGitCommit.template": [
     "{prefix}({scope}): {message}"

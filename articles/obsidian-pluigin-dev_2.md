@@ -33,7 +33,7 @@ aliases: ゼロから始めるObsidianプラグイン開発-02
 
 開発を行っているのは M1 チップの macOS Big Sur v11.3 です。windows や linux 版については解説しませんので注意してください。
 
-- obsidian API: v0.12.0
+- Obsidian API: v0.12.0
 - Obsidian Sample Plugin: commit hash c228a70
 
 ## リソース
@@ -89,7 +89,7 @@ https://marcus.se.net/obsidian-plugin-docs/api
 
 サンプルプラグイン自体はコミュニティプラグインとしてリリースされているわけではないのでコミュニティプラグインの項目からインストールすることはできませんが、実際に自分がプラグインを開発してリリースする際には、リポジトリの上記の他ファイルはインストールしたユーザーには配布されません。
 
-Obsidian の設定画面のコミュニティプラグインの項目からプラグインをインストールすると `.obsidian/plugins/` にインストールしたプラグイン名のプラグイン用フォルダが作成されます。例えば、僕の作った Card View Mode というプラグインなら `obsidian-card-view-mode` というフォルダが作成されます。インストールによってこのフォルダには Github のリリースとして作成したビルドずみの `main.js` と `styles.css`、`manifest.json` という 3 つのファイルが配置されます。配布できるのはこれら 3 つのファイルだけです。
+Obsidian の設定画面のコミュニティプラグインの項目からプラグインをインストールすると `.obsidian/plugins/` にインストールしたプラグイン名のプラグイン用フォルダが作成されます。例えば、僕の作った Card View Mode というプラグインなら `obsidian-card-view-mode` というフォルダが作成されます。インストールによってこのフォルダには GitHub のリリースとして作成したビルドずみの `main.js` と `styles.css`、`manifest.json` という 3 つのファイルが配置されます。配布できるのはこれら 3 つのファイルだけです。
 
 ## main.ts の構造概要
 
@@ -120,7 +120,7 @@ MyPlugin- や Sample- がついているのはユーザー定義のクラスな�
 
 やっていることは以下の 6 つです。
 
-- (1):obsidian.d.ts からモジュールのインポート
+- (1):Obsidian.d.ts からモジュールのインポート
 - (2): 設定用のインターフェースを作成
 - (3): 設定用のデフォルト値を作成
 - (4): プラグインの基本機能を作成
@@ -185,7 +185,7 @@ TypeScript ではクラスを使用することができるので、一番上の
 
 ![](/images/obsidian-plugin-dev_2/img_obpldev-2_14.jpg)
 
-実際に定義にとんでみると、次のように obsidian パッケージの `obsidian.d.ts` ファイルが開き、モジュール内部に API として定義されていることがわかります。
+実際に定義にとんでみると、次のように Obsidian パッケージの `obsidian.d.ts` ファイルが開き、モジュール内部に API として定義されていることがわかります。
 
 :::message
 `npm i` コマンドによってダウンロードされた npm_modules フォルダの中には `obsidian` という名前のパッケージが入っており、その中に API 用のモジュールとして `obsidian.d.ts` が入っています。`.d.ts` 拡張子を持つファイルは **型定義ファイル** と呼ばれています。
@@ -449,7 +449,7 @@ class SampleModal extends Modal {...}
 class SampleSettingTab extends PluginSettingTab {...}
 ```
 
-### (1) obsidian.d.ts からクラスのインポート
+### (1) Obsidian.d.ts からクラスのインポート
 
 この (1) はお約束みたいなもので、Notice や Modal 以外は基本的に使うクラスを `obsidian` パッケージからインポートしています。App や Plugin などはそれぞれ VSCode でおなじみの「定義へ移動」で API の型情報を見ることができます。
 
@@ -536,7 +536,7 @@ class クラス名 extends 継承するクラス名{
 }
 ```
 
-さて、設定タブの構築では obsidian のパッケージからインポートしたクラス `PluginSettingTab` を継承して自分のプラグイン用の設定タブのためのクラスを作成します。次のように利用します。
+さて、設定タブの構築では Obsidian のパッケージからインポートしたクラス `PluginSettingTab` を継承して自分のプラグイン用の設定タブのためのクラスを作成します。次のように利用します。
 
 ```ts
 class HogehogeSettingTab extends PluginSettingTab {
@@ -861,7 +861,7 @@ manifeset.json ですが、これもプラグインのコード配布に必要�
 - `id` : プラグインの ID です。プラグインフォルダの名前になります。
 - `name` : プラグインの名称です。コミュニティプラグインの項目に表示される名前です。
 - `author` : プラグイン開発者の名前です。実名でもペンネームでもどちらでも OK。
-- `version` : プラグインのバージョン番号です。Github のリリースに合わせてつけます。
+- `version` : プラグインのバージョン番号です。GitHub のリリースに合わせてつけます。
 - `minAppVersion` : このプラグインが動く Obsidian の最小バージョンの番号です。
 - `description` : プラグインが何をするのか説明する文章を書きます。
 - `authorUrl` : 開発者のサイトの URL などを書きます。(これはオプションなのでなくても OK)

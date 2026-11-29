@@ -192,7 +192,7 @@ http://latentflip.com/loupe/
 
 ![js loupe image](/images/js-async/img_loupe-js-async.jpg)
 
-Loupe では２種類ある非同期処理の種類の内の１つ (Task: タスク) しかサポートされていないので、次に Github 社のエンジニアである Andrew Dillon 氏が開発した "JavaScript Visualizer 9000" を使用して Promise 関連の非同期処理 (Microtask: マイクロタスク) を理解するために使用します。
+Loupe では２種類ある非同期処理の種類の内の１つ (Task: タスク) しかサポートされていないので、次に GitHub 社のエンジニアである Andrew Dillon 氏が開発した "JavaScript Visualizer 9000" を使用して Promise 関連の非同期処理 (Microtask: マイクロタスク) を理解するために使用します。
 
 https://www.jsv9000.app
 
@@ -591,7 +591,7 @@ while (true) {
 }
 ```
 
-次の動画は『Further Adventures of the Event Loop』の別の場所での講演の動画です。JSCnof の短い時間で語られていた内容がより詳しく語られており、「API の機能を提供する環境について学ぶ」の項目で記載したような内容について冒頭で説明されているので頭が整理されます。視聴回数も非常に少なく、あまり知られていない動画ですが、**この動画はかなりおすすめです**。
+次の動画は『Further Adventures of the Event Loop』の別の場所での講演の動画です。JSConf の短い時間で語られていた内容がより詳しく語られており、「API の機能を提供する環境について学ぶ」の項目で記載したような内容について冒頭で説明されているので頭が整理されます。視聴回数も非常に少なく、あまり知られていない動画ですが、**この動画はかなりおすすめです**。
 
 @[youtube](2qDNgBgKsXI)
 
@@ -614,7 +614,7 @@ JSConf.Asia 2018 での Jake Archibald 氏の講演動画である『In The Loop
 
 ブラウザ環境については分かりましたが、Node 環境ではどうなるでしょうか？
 
-『Further Adventures of the Event Loop』』では、さらにブラウザ環境から node のイベントループへと移行して解説してくれるのでどのようにそれぞれ異なるかという点がクリアになります。
+『Further Adventures of the Event Loop』では、さらにブラウザ環境から node のイベントループへと移行して解説してくれるのでどのようにそれぞれ異なるかという点がクリアになります。
 
 ```js:Node 環境のイベントループ
 // 待ち状態の Task がある限りループする(なくなったら止まる)

@@ -31,7 +31,7 @@ https://zenn.dev/estra/articles/zenn-source-fish-plugin
 Function > Builtin > External command
 ```
 
-しかし、これらの「実体は何なのか」ということがまだ不明だったのでそれぞれについて追加で調べてみました。この記事は、自分用のまとめと**実際にコマンドを使用した調査**などを含むので長くなります。お急ぎの方は最後の[まとめ](#まとめ)の項目をご覧ください。
+しかし、これらの「実体は何なのか」ということがまだ不明だったのでそれぞれについて追加で調べてみました。この記事は、自分用のまとめと**実際にコマンドを使用した調査**などを含むので長くなります。お急ぎの方は最後の [まとめ](#まとめ) の項目をご覧ください。
 
 ※ この記事では、次のような自分の環境を前提に話を進めますので注意してください。
 - OS: macOS
@@ -95,7 +95,7 @@ __fish_complete_cd.fish
 216
 ```
 
-Github で公開されているソースコードからも見られるので興味があれば見てみてください。
+GitHub で公開されているソースコードからも見られるので興味があれば見てみてください。
 https://github.com/fish-shell/fish-shell/tree/master/share/functions
 
 これらの function が定義されている `/opt/homebrew/Cellar/fish/3.3.1/share/fish/functions/` というディレクトリは `fish_function_path` というグローバル変数に登録された検索対象ディレクトリとなっているため、ここに定義されている function が使用できるようになっています。`~/.config/fish/` 以外に登録されている `/opt/homebrew/` のディレクトリについては後で説明する Homebrew というパッケージマネージャーによって作成されたディレクトリです。
@@ -130,7 +130,7 @@ Builtin(ビルトインコマンド)は、コマンドラインから Function �
 59
 ```
 
-ビルトインコマンドは文字通りビルトインなので、`and`, `argparse`, `for` などのビルトインコマンドはこの `fish` プログラム(`/opt/homebrew/bin/fish`)自体に入っているはずです。こららのビルトインコマンドのソースコードは Github 上の fish shell のリポジトリで確認できます。
+ビルトインコマンドは文字通りビルトインなので、`and`, `argparse`, `for` などのビルトインコマンドはこの `fish` プログラム(`/opt/homebrew/bin/fish`)自体に入っているはずです。これらのビルトインコマンドのソースコードは GitHub 上の fish shell のリポジトリで確認できます。
 
 https://github.com/fish-shell/fish-shell/tree/master/src
 
@@ -292,14 +292,14 @@ https://atmarkit.itmedia.co.jp/ait/articles/1112/26/news118_2.html
 # 以下省略
 ```
 
-ちなみに `file` プログラムのソースコードは Github で CSV リポジトリの Read-only mirror として公開されています。C 言語製のようです。
+ちなみに `file` プログラムのソースコードは GitHub で CSV リポジトリの Read-only mirror として公開されています。C 言語製のようです。
 https://github.com/file/file
 
 ## PATH環境変数
 
-[外部コマンド](https://www.wikiwand.com/ja/%E5%A4%96%E9%83%A8%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)の実体は実行可能([executable](https://www.wikiwand.com/ja/%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB))なバイナリファイルや shell script ファイルであることが分かりました。
+[外部コマンド](https://www.wikiwand.com/ja/%E5%A4%96%E9%83%A8%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89) の実体は実行可能([executable](https://www.wikiwand.com/ja/%E5%AE%9F%E8%A1%8C%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB))なバイナリファイルや shell script ファイルであることが分かりました。
 
-もちろんそういったファイルのすべてが Exteranl command として認識されているわけではありません。あるプログラムをインストールして、ファイルパスを指定せずに  shell から External command として呼び出せるようにするにはコマンド検索用の[環境変数](https://www.wikiwand.com/en/Environment_variable)に登録する必要があります。
+もちろんそういったファイルのすべてが Exteranl command として認識されているわけではありません。あるプログラムをインストールして、ファイルパスを指定せずに  shell から External command として呼び出せるようにするにはコマンド検索用の [環境変数](https://www.wikiwand.com/en/Environment_variable) に登録する必要があります。
 
 > Every program on your computer can be used as a command in fish. **If the program file is located in one of the PATH directories, you can just type the name of the program to use it**. Otherwise the whole filename, including the directory (like /home/me/code/checkers/checkers or ../checkers) is required.
 - [The fish language — fish-shell 3.3.1 documentation](https://fishshell.com/docs/current/language.html) より引用
@@ -339,7 +339,7 @@ fish shell ではパスを通すには `fish_add_path` という function を使
 
 https://zenn.dev/estra/articles/zenn-fish-add-path-final-answer
 
-このようにしてユーザーが追加したパスは `fish_user_paths` という[fishの特殊変数](https://fishshell.com/docs/current/language.html#special-variables)から確認できます。
+このようにしてユーザーが追加したパスは `fish_user_paths` という [fishの特殊変数](https://fishshell.com/docs/current/language.html#special-variables) から確認できます。
 
 ```shell
 ❯ echo $fish_user_paths
@@ -549,7 +549,7 @@ fzf              libidn           netpbm           sass
 gdbm             libpng           nodebrew         six
 ```
 
-これらのパッケージ内にあるバイナリファイルは、Homebrew を使ってインストールした際に自動的に行われる [brew link という操作](https://docs.brew.sh/Manpage#link-ln-options-installed_formula-)によって、自動的にシンボリックリンクされます。[exa という外部コマンド](https://the.exa.website)で実際にシンボリックリンクになっているか確認してみます。
+これらのパッケージ内にあるバイナリファイルは、Homebrew を使ってインストールした際に自動的に行われる [brew link という操作](https://docs.brew.sh/Manpage#link-ln-options-installed_formula-) によって、自動的にシンボリックリンクされます。[exa という外部コマンド](https://the.exa.website) で実際にシンボリックリンクになっているか確認してみます。
 
 ```shell
 ❯ brew install exa
