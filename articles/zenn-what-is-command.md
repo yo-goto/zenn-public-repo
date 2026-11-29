@@ -130,7 +130,7 @@ Builtin(ビルトインコマンド)は、コマンドラインから Function �
 59
 ```
 
-ビルトインコマンドは文字通りビルトインなので、`and`, `argparse`, `for` などのビルトインコマンドはこの `fish` プログラム(`/opt/homebrew/bin/fish`)自体に入っているはずです。こららのビルトインコマンドのソースコードは GitHub 上の fish shell のリポジトリで確認できます。
+ビルトインコマンドは文字通りビルトインなので、`and`, `argparse`, `for` などのビルトインコマンドはこの `fish` プログラム(`/opt/homebrew/bin/fish`)自体に入っているはずです。これらのビルトインコマンドのソースコードは GitHub 上の fish shell のリポジトリで確認できます。
 
 https://github.com/fish-shell/fish-shell/tree/master/src
 

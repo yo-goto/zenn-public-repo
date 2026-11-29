@@ -1069,12 +1069,12 @@ https://github.com/fish-shell/fish-shell/pull/8455
 >[andmis commented on 19 Nov 2021](https://github.com/fish-shell/fish-shell/pull/8455#issuecomment-973170023)
 >Have you considered making it illegal to set universal variables as exportable, and warning when launching a fish instance if there is an environment variable whose name collides with that of a universal variable?
 >
->ユニバーサル変数を export 可能であるものとしてセット出来るの禁止して、変数名がユニバーサル変数名と衝突している環境変数がある場合に fish インスタンスの起動時に警告を出すようにしてみるのはどうですか?
+>ユニバーサル変数を export 可能であるものとしてセット出来るのを禁止して、変数名がユニバーサル変数名と衝突している環境変数がある場合に fish インスタンスの起動時に警告を出すようにしてみるのはどうですか?
 
 >[ridiculousfish commented on 19 Nov 2021](https://github.com/fish-shell/fish-shell/pull/8455#issuecomment-973299305)
 >Exported universal variables are very useful, e.g. `$EDITOR`, so we certainly want to preserve that.
 >
->例えば `$EDITOR` など、エクスポートされたユニバーサル変数をはとても役に立つ。なのでこの機能は維持したいと思っています。
+>例えば `$EDITOR` など、エクスポートされたユニバーサル変数はとても役に立つ。なのでこの機能は維持したいと思っています。
 
 >[andmis commented on 19 Nov 2021](https://github.com/fish-shell/fish-shell/pull/8455#issuecomment-973359992)
 >Interesting -- I do set `-gx EDITOR vim` in my `config.fish`. But I made that decision a long time ago before I really knew my way around fish, and particularly before I even understood what universal variables are. Is there a reason to make things like `EDITOR`, `PYTHONPATH`, etc., universal instead of setting them as `-gx` in `config.fish`?
